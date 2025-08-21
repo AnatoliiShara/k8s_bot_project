@@ -1,0 +1,47 @@
+replicaCount: 1
+
+image:
+  repository: your-docker-repo          # наприклад: ghcr.io/<user> або <dockerhub-namespace>
+  tag: "v1.0.0"
+  arch: amd64
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# TELE_TOKEN буде запакований у Secret і проброшений в контейнер
+teleToken: ""
+
+# added back to satisfy templates/serviceaccount.yaml and defaults
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podSecurityContext: {}
+securityContext: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+  # targetMemoryUtilizationPercentage: 80
